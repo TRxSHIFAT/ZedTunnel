@@ -76,11 +76,8 @@ case "$TARGET" in
     unpack "$(fetch zeptun zeptun-android-jniLibs.zip)" "$CACHE/zeptun-android"
     cp -r "$CACHE/zeptun-android/jniLibs/." "$jni/"
     find "$jni" -name '*.so' -exec chmod +x {} +
-    mkdir -p "$ROOT/app/geo"
-    for dat in geoip.dat geosite.dat; do
-      cp "$(fetch_geo "$dat")" "$ROOT/app/geo/$dat"
-    done
-    awk '$1 == "geo" { print $2 }' "$ROOT/tools/cores.txt" > "$ROOT/app/geo/geo.source"
+    # geo files are not packaged; the app downloads them when a rule needs them
+    rm -rf "$ROOT/app/geo"
     ;;
   linux|linux-x86_64|linux-arm64)
     if [ "$TARGET" = linux-arm64 ]; then a=-arm64; cronet=libcronet-linux-arm64.so; else a=; cronet=libcronet.so; fi

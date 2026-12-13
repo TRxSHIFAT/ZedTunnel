@@ -58,6 +58,7 @@ class GeoAssetsRepository(private val context: Context) : GeoAssets {
     }
 
     suspend fun seedBundled(installedAt: Long): Unit = withContext(Dispatchers.IO) {
+        if (bundledSource == null) return@withContext
         val updated = prefs.getLong(KEY_SEED_INSTALL, -1L) != installedAt
         for (name in FILES) {
             val size = File(assetDir, name).length()
