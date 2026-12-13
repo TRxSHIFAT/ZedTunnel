@@ -333,6 +333,7 @@ fun MainScaffold(
             )
             Box(decoration) {
             when (dest) {
+                TopDestination.Usage -> dev.cluvex.zedsecure.ui.navigation.UsageTabPage(innerPadding)
                 TopDestination.Home -> {
                   val homeName = activeProfile?.let { p ->
                       if (p.isAutoSelect) {

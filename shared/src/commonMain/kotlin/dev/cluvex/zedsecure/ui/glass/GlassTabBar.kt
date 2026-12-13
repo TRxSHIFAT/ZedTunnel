@@ -128,6 +128,7 @@ fun glassTabIcon(destination: TopDestination): ImageVector = when (destination) 
     TopDestination.Logs -> GlassIcons.Logs
     TopDestination.Routing -> GlassIcons.Routing
     TopDestination.Apps -> GlassIcons.Apps
+    TopDestination.Usage -> GlassIcons.Speed
     TopDestination.Settings -> GlassIcons.Gear
 }
 

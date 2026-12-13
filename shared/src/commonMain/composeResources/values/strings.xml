@@ -2060,4 +2060,11 @@
     <string name="ssh_preset_load">Load preset</string>
     <string name="ssh_preset_save">Save preset</string>
     <string name="ssh_preset_name">Preset name</string>
+    <string name="nav_usage">Usage</string>
+    <string name="usage_day">Day</string>
+    <string name="usage_week">Week</string>
+    <string name="usage_month">Month</string>
+    <string name="usage_clear">Clear usage history</string>
+    <string name="usage_clear_confirm">All recorded usage will be deleted.</string>
+    <string name="usage_cancel">Cancel</string>
 </resources>

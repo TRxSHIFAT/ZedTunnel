@@ -10,6 +10,8 @@ import dev.cluvex.zedsecure.data.assets.GeoAssetsRepository
 import dev.cluvex.zedsecure.data.config.ConfigRepository
 import dev.cluvex.zedsecure.data.settings.SettingsRepository
 import dev.cluvex.zedsecure.domain.model.ConnectionState
+import dev.cluvex.zedsecure.domain.usage.UsageClock
+import dev.cluvex.zedsecure.domain.usage.UsageLedger
 import dev.cluvex.zedsecure.platform.AndroidKeyValueStore
 import dev.cluvex.zedsecure.platform.AppInfo
 import dev.cluvex.zedsecure.platform.DeviceIdentity
@@ -68,6 +70,12 @@ class AppContainer(context: Context) {
         dev.cluvex.zedsecure.core.ConnectionFeed.source = { active ->
             dev.cluvex.zedsecure.core.SingBoxEngine.watchConnections(active)
         }
+        val usageFile = java.io.File(context.filesDir, "usage_history.txt")
+        UsageClock.nowMillis = { System.currentTimeMillis() }
+        UsageClock.offsetMillis = { java.util.TimeZone.getDefault().getOffset(System.currentTimeMillis()).toLong() }
+        runCatching { if (usageFile.exists()) UsageLedger.load(usageFile.readText()) }
+        UsageLedger.persist = { saveUsageToFile(usageFile) }
+
         TrafficAccountant(configRepository, scope)
 
         LogcatTail.register(scope)
@@ -166,6 +174,7 @@ private class TrafficAccountant(
             var lastDown = 0L
             var lastUp = 0L
             var activeId: String? = null
+            var savedAt = 0L
 
             VpnManager.status.collect { s ->
                 when (s.state) {
@@ -179,17 +188,23 @@ private class TrafficAccountant(
 
                         val autoMember = dev.cluvex.zedsecure.core.AutoSelect.session.value
                             ?.takeIf { it.profileId == activeId }?.selectedProfileId
-                        val id = autoMember ?: activeId ?: return@collect
                         val dDown = (s.totalDownload - lastDown).coerceAtLeast(0)
                         val dUp = (s.totalUpload - lastUp).coerceAtLeast(0)
                         if (dDown > 0 || dUp > 0) {
-                            repository.addUsage(id, dDown, dUp, persist = false)
+                            (autoMember ?: activeId)?.let { repository.addUsage(it, dDown, dUp, persist = false) }
+                            UsageLedger.record(dDown, dUp)
                             lastDown = s.totalDownload
                             lastUp = s.totalUpload
+                        }
+                        val now = android.os.SystemClock.elapsedRealtime()
+                        if (now - savedAt >= 30_000L) {
+                            savedAt = now
+                            UsageLedger.persist()
                         }
                     }
                     ConnectionState.Idle, ConnectionState.Error -> {
                         activeId?.let { repository.addUsage(it, 0, 0, persist = true) }
+                        if (session != -1) UsageLedger.persist()
                         activeId = null
                         session = -1
                         lastDown = 0
@@ -199,5 +214,14 @@ private class TrafficAccountant(
                 }
             }
         }
+    }
+}
+
+@Synchronized
+private fun saveUsageToFile(file: java.io.File) {
+    runCatching {
+        val temp = java.io.File(file.parentFile, file.name + ".tmp")
+        temp.writeText(UsageLedger.encode())
+        if (!temp.renameTo(file)) file.writeText(temp.readText())
     }
 }

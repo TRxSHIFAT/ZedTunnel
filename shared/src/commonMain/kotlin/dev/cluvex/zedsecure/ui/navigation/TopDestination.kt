@@ -22,6 +22,8 @@ import dev.cluvex.zedsecure.shared.resources.nav_servers
 import dev.cluvex.zedsecure.shared.resources.nav_settings
 import dev.cluvex.zedsecure.shared.resources.nav_speed
 import dev.cluvex.zedsecure.shared.resources.nav_subs
+import dev.cluvex.zedsecure.shared.resources.nav_usage
+import dev.cluvex.zedsecure.shared.resources.ic_usage
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
 
@@ -39,7 +41,8 @@ enum class TopDestination(
     Logs(Res.string.nav_logs, Res.drawable.ic_description, NavTab.Logs),
     Routing(Res.string.nav_routing, Res.drawable.ic_fill_alt_route, NavTab.Routing),
     Apps(Res.string.nav_apps, Res.drawable.ic_fill_apps, NavTab.Apps),
-    Settings(Res.string.nav_settings, Res.drawable.ic_settings, NavTab.Settings);
+    Settings(Res.string.nav_settings, Res.drawable.ic_settings, NavTab.Settings),
+    Usage(Res.string.nav_usage, Res.drawable.ic_usage, NavTab.Usage);
 
     companion object {
         fun of(tab: NavTab): TopDestination = entries.first { it.tab == tab }

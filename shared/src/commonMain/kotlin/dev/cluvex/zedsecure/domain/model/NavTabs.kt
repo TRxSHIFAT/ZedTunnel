@@ -1,20 +1,22 @@
 package dev.cluvex.zedsecure.domain.model
 
-enum class NavTab { Home, Servers, Subscriptions, Vault, SpeedTest, Map, Logs, Routing, Apps, Settings }
+enum class NavTab { Home, Servers, Subscriptions, Vault, SpeedTest, Map, Logs, Routing, Apps, Settings, Usage }
 
 object NavTabs {
     const val MAX = 5
 
-    val DEFAULT: List<NavTab> = listOf(NavTab.Home, NavTab.Servers, NavTab.Vault, NavTab.Settings)
+    val HIDDEN: Set<NavTab> = setOf(NavTab.Subscriptions, NavTab.Vault, NavTab.Map)
+
+    val DEFAULT: List<NavTab> = listOf(NavTab.Home, NavTab.Servers, NavTab.Usage, NavTab.Apps, NavTab.Settings)
 
     val FIXED: Set<NavTab> = setOf(NavTab.Home, NavTab.Settings)
 
     fun parse(code: String, available: Set<NavTab> = NavTab.entries.toSet()): List<NavTab> {
         val picked = code.split(',')
             .mapNotNull { name -> NavTab.entries.firstOrNull { it.name == name.trim() } }
-            .filter { it in available }
+            .filter { it in available && it !in HIDDEN }
             .distinct()
-        return normalize(if (picked.isEmpty()) DEFAULT.filter { it in available } else picked)
+        return normalize(if (picked.isEmpty()) DEFAULT.filter { it in available && it !in HIDDEN } else picked)
     }
 
     fun encode(tabs: List<NavTab>): String = normalize(tabs).joinToString(",") { it.name }
