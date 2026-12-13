@@ -893,7 +893,6 @@ fun NoirServersAddSheet(
         title = stringResource(Res.string.servers_add),
         sheetState = rememberAppSheetState(),
     ) {
-        ServersFreeHint(free)
         ServersAddGroup(
             Res.string.add_group_import,
             free,
@@ -902,49 +901,21 @@ fun NoirServersAddSheet(
                 add(NoirServersAddEntry(GlassIcons.Folder, Res.string.servers_add_file, onImportFile))
                 if (platform.supportsQrScan) add(NoirServersAddEntry(GlassIcons.QrFill, Res.string.servers_add_scan_qr, onScanQr))
                 add(NoirServersAddEntry(GlassIcons.Qr, Res.string.servers_add_scan_image, onScanQrImage))
-                add(NoirServersAddEntry(GlassIcons.Pencil, Res.string.servers_add_manual, onManual))
-                add(NoirServersAddEntry(GlassIcons.Code, Res.string.servers_add_custom, onCustom))
             },
         )
         ServersAddGroup(
             Res.string.add_group_tunnels,
             free,
             buildList {
-                add(NoirServersAddEntry(GlassIcons.Bolt, Res.string.psiphon_add_title, onPsiphon, free = true))
-                add(NoirServersAddEntry(GlassIcons.Layers, Res.string.tor_add_title, onTor, free = true))
                 add(NoirServersAddEntry(GlassIcons.Code, Res.string.ssh_add_title, onSsh))
-                add(NoirServersAddEntry(GlassIcons.Cloud, Res.string.warp_add_title, onWarp, free = true))
-                if (platform.supportsSniSpoof) add(NoirServersAddEntry(GlassIcons.Wand, Res.string.snispoof_add_title, onSniSpoof))
             },
-        )
-        ServersAddGroup(
-            Res.string.add_group_dns,
-            free,
-            listOf(
-                NoirServersAddEntry(GlassIcons.Globe, Res.string.dns_tunnel_add_title, onDnsTunnel),
-                NoirServersAddEntry(GlassIcons.Antenna, Res.string.master_dns_add_title, onMasterDns),
-            ),
         )
         ServersAddGroup(
             Res.string.add_group_vpn,
             free,
             listOf(
                 NoirServersAddEntry(GlassIcons.LockShield, Res.string.openconnect_add_title, onOpenConnect),
-                NoirServersAddEntry(GlassIcons.Lock, Res.string.ikev2_add_title, onIkev2),
             ),
-        )
-        ServersAddGroup(
-            Res.string.add_group_chains,
-            free,
-            listOf(
-                NoirServersAddEntry(GlassIcons.Link, Res.string.proxychain_add_title, onProxyChain),
-                NoirServersAddEntry(GlassIcons.Merge, Res.string.crosschain_add_title, onCrossChain),
-            ),
-        )
-        ServersAddGroup(
-            Res.string.add_group_subscription,
-            free,
-            listOf(NoirServersAddEntry(GlassIcons.Subscriptions, Res.string.subs_add, onSubscription)),
         )
         Spacer(Modifier.height(8.dp))
     }
