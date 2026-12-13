@@ -33,6 +33,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import com.kyant.backdrop.backdrops.layerBackdrop
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
@@ -289,9 +291,25 @@ fun MainScaffold(
       } else {
           scaffoldPadding
       }
+      val swipeSign = dev.cluvex.zedsecure.ui.motion.layoutSign()
       androidx.compose.foundation.layout.Box(
           Modifier
               .fillMaxSize()
+              .pointerInput(tabs, current, swipeSign) {
+                  val index = tabs.indexOf(current)
+                  if (index < 0) return@pointerInput
+                  val threshold = 72.dp.toPx()
+                  var dragged = 0f
+                  detectHorizontalDragGestures(
+                      onDragStart = { dragged = 0f },
+                      onDragEnd = {
+                          if (kotlin.math.abs(dragged) >= threshold) {
+                              val step = if (dragged * swipeSign < 0) 1 else -1
+                              tabs.getOrNull(index + step)?.let { current = it }
+                          }
+                      },
+                  ) { _, amount -> dragged += amount }
+              }
               .then(
                   when {
                       dock -> Modifier.nestedScroll(dockScroll)
