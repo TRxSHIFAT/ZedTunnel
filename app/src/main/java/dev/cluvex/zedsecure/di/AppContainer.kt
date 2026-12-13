@@ -76,6 +76,9 @@ class AppContainer(context: Context) {
         runCatching { if (usageFile.exists()) UsageLedger.load(usageFile.readText()) }
         UsageLedger.persist = { saveUsageToFile(usageFile) }
 
+        dev.cluvex.zedsecure.domain.usage.AppUsage.source =
+            dev.cluvex.zedsecure.platform.AndroidAppUsage(context.applicationContext)
+
         TrafficAccountant(configRepository, scope)
 
         LogcatTail.register(scope)

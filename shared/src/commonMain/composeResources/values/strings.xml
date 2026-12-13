@@ -2067,4 +2067,26 @@
     <string name="usage_clear">Clear usage history</string>
     <string name="usage_clear_confirm">All recorded usage will be deleted.</string>
     <string name="usage_cancel">Cancel</string>
+    <string name="usage_today">Today</string>
+    <string name="usage_overview">Overview</string>
+    <string name="usage_by_app">By app</string>
+    <string name="usage_vpn_traffic">VPN traffic</string>
+    <string name="usage_device_wifi">Device Wi-Fi</string>
+    <string name="usage_device_mobile">Device mobile</string>
+    <string name="usage_mobile">Mobile</string>
+    <string name="usage_loading">Loading…</string>
+    <string name="usage_search">Search apps</string>
+    <string name="usage_sort_most">Sort: Most used</string>
+    <string name="usage_sort_name">Sort: Name</string>
+    <string name="usage_empty">No data for this period</string>
+    <string name="usage_more">Show more</string>
+    <string name="usage_tunnel">VPN tunnel</string>
+    <string name="usage_tunnel_note">Not counted in the total</string>
+    <string name="usage_by_time">Today by time</string>
+    <string name="usage_download">Download</string>
+    <string name="usage_upload">Upload</string>
+    <string name="usage_foreground">Foreground</string>
+    <string name="usage_background">Background</string>
+    <string name="usage_access_note">Allow Usage access to see per-app data</string>
+    <string name="usage_access_open">Open settings</string>
 </resources>
