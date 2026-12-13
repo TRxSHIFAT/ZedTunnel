@@ -24,7 +24,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.shifat.zedtunnel"
+        applicationId = "com.trxshifat.tunnel"
         minSdk = 24
         targetSdk = 36
         versionCode = (project.property("zedsecure.versionCode") as String).toInt()
