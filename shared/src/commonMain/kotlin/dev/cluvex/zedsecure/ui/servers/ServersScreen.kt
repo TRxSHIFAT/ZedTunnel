@@ -51,6 +51,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -1837,6 +1838,9 @@ fun ServersScreen(
 
     if (showSsh) {
         SshSheet(
+            presets = repository.payloadPresets.collectAsState().value,
+            onSavePreset = repository::addPayloadPreset,
+            onDeletePreset = repository::deletePayloadPreset,
             onDismiss = { showSsh = false },
             onSave = { name, settings ->
                 showSsh = false
@@ -2149,6 +2153,9 @@ fun ServersScreen(
             }
             target.isSsh -> {
                 SshSheet(
+                    presets = repository.payloadPresets.collectAsState().value,
+                    onSavePreset = repository::addPayloadPreset,
+                    onDeletePreset = repository::deletePayloadPreset,
                     initial = target.sshSettings(),
                     initialName = target.name,
                     onDismiss = { editTarget = null },

@@ -2042,4 +2042,22 @@
     <string name="ssh_saved_keys_count">Servers with a saved key: %1$d</string>
     <string name="ssh_saved_keys_forget_title">Forget all saved keys?</string>
     <string name="ssh_saved_keys_forget_body">Each server's key is saved again on the next connection.</string>
+    <string name="ssh_section_payload">Payload and bypass</string>
+    <string name="ssh_payload_mode">Payload mode</string>
+    <string name="ssh_payload_none">Off</string>
+    <string name="ssh_payload_direct">Direct</string>
+    <string name="ssh_payload_proxy">Through HTTP proxy</string>
+    <string name="ssh_proxy_host">Proxy host</string>
+    <string name="ssh_proxy_port">Proxy port</string>
+    <string name="ssh_payload">Payload</string>
+    <string name="ssh_payload_hint">Tags: [host] [port] [host_port] [method] [protocol] [crlf] [cr] [lf] [split] [split=ms]</string>
+    <string name="ssh_payload_delay">Split delay (ms)</string>
+    <string name="ssh_sni">SNI (TLS, optional)</string>
+    <string name="ssh_response_mode">Server reply</string>
+    <string name="ssh_response_auto">Auto</string>
+    <string name="ssh_response_none">Leave untouched</string>
+    <string name="ssh_response_strict">Require 101 or 200</string>
+    <string name="ssh_preset_load">Load preset</string>
+    <string name="ssh_preset_save">Save preset</string>
+    <string name="ssh_preset_name">Preset name</string>
 </resources>
