@@ -65,18 +65,16 @@ pick() {
 case "$TARGET" in
   android)
     jni="$ROOT/app/src/main/jniLibs"
-    mkdir -p "$ROOT/app/libs"
-    rm -rf "$jni"
-    mkdir -p "$jni/arm64-v8a"
+    mkdir -p "$ROOT/app/libs" "$jni"
     cp "$(fetch zedcore zedcore.aar)" "$ROOT/app/libs/zedcore.aar"
-    abi=arm64-v8a
-    for core in tor snispoof hev zedscan openconnect; do
-      unzip -q -o "$(fetch "$core" "$core-android-$abi.zip")" -d "$jni/$abi"
+    for abi in arm64-v8a armeabi-v7a x86 x86_64; do
+      mkdir -p "$jni/$abi"
+      for core in tor snispoof hev zedscan openconnect; do
+        unzip -q -o "$(fetch "$core" "$core-android-$abi.zip")" -d "$jni/$abi"
+      done
     done
     unpack "$(fetch zeptun zeptun-android-jniLibs.zip)" "$CACHE/zeptun-android"
-    zeptun_arm64="$CACHE/zeptun-android/jniLibs/$abi"
-    [ -d "$zeptun_arm64" ] || { echo "Zeptun archive is missing $abi" >&2; exit 1; }
-    cp -r "$zeptun_arm64/." "$jni/$abi/"
+    cp -r "$CACHE/zeptun-android/jniLibs/." "$jni/"
     find "$jni" -name '*.so' -exec chmod +x {} +
     mkdir -p "$ROOT/app/geo"
     for dat in geoip.dat geosite.dat; do
