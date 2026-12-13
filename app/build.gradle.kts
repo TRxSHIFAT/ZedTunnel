@@ -27,7 +27,6 @@ android {
         applicationId = "com.zedsecure.vpn"
         minSdk = 24
         targetSdk = 36
-        ndk { abiFilters += "arm64-v8a" }
         versionCode = (project.property("zedsecure.versionCode") as String).toInt()
         versionName = project.property("zedsecure.versionName") as String
 
@@ -84,7 +83,7 @@ android {
         abi {
             isEnable = !buildingBundle
             reset()
-            include("arm64-v8a")
+            include("arm64-v8a", "armeabi-v7a", "x86", "x86_64")
             isUniversalApk = false
         }
     }
