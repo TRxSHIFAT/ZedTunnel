@@ -26,7 +26,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "ZedSecure"
+rootProject.name = "ZedTunnel"
 include(":app")
 include(":shared")
 include(":desktop")

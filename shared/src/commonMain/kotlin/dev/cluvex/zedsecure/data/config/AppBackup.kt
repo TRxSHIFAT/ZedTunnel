@@ -16,7 +16,7 @@ import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonObject
 
 object AppBackup {
-    const val FILE_NAME = "zedsecure-backup.json"
+    const val FILE_NAME = "zedtunnel-backup.json"
     private const val MARK = "zedsecureBackup"
     private const val VERSION = 1
 

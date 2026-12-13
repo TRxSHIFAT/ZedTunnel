@@ -53,7 +53,7 @@ object WindowsUpdater {
             .any { path.startsWith(it) }
     }
 
-    private fun msiName(version: String) = "ZedSecure-$version-${if (arm64) "arm64" else "x86_64"}.msi"
+    private fun msiName(version: String) = "ZedTunnel-$version-${if (arm64) "arm64" else "x86_64"}.msi"
 
     private fun expectedHash(url: String, name: String): String {
         val lines = withProxyFallback { proxy ->

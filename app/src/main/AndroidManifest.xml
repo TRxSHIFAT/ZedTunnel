@@ -77,6 +77,7 @@
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="zedsecure" />
+                <data android:scheme="zedtunnel" />
                 <data android:scheme="v2rayng" />
                 <data android:scheme="hiddify" />
                 <data android:scheme="sing-box" />
