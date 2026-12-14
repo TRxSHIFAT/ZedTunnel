@@ -114,6 +114,11 @@ class SshController(
             val proxy = com.jcraft.jsch.ProxySOCKS5(proxySocksHost, proxySocksPort)
             if (proxySocksUser.isNotBlank()) proxy.setUserPasswd(proxySocksUser, proxySocksPass)
             s.setProxy(proxy)
+            if (profile.payloadMode != SshProfile.PAYLOAD_NONE) {
+                LogBus.append("W/$TAG payload, proxy and SNI settings are ignored: this SSH runs inside another tunnel")
+            }
+        } else if (profile.payloadMode != SshProfile.PAYLOAD_NONE) {
+            s.setProxy(PayloadProxy(profile))
         }
         s.setConfig(sessionProps())
         if (refusedTypes.isNotEmpty()) s.setConfig("server_host_key", keyAlgorithmsExcept(refusedTypes))

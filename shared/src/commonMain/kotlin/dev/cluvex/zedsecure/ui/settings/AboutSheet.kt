@@ -42,9 +42,11 @@ import dev.cluvex.zedsecure.ui.platform.LocalPlatform
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
-private const val TELEGRAM_URL = "https://t.me/CluvexStudio"
-private const val GITHUB_URL = "https://github.com/CluvexStudio"
-private const val APP_SOURCE_URL = "https://github.com/CluvexStudio/ZedSecure"
+private const val TELEGRAM_URL = "https://t.me/tariqbinhafiz"
+private const val GITHUB_URL = "https://github.com/TRxSHIFAT"
+private const val UPSTREAM_URL = "https://github.com/CluvexStudio/ZedSecure"
+private const val CORES_URL = "https://github.com/CluvexStudio/ZedSecure-Cores"
+private const val APP_SOURCE_URL = "https://github.com/TRxSHIFAT/ZedTunnel"
 private const val XRAY_SOURCE_URL = "https://github.com/CluvexStudio/Xray-core"
 private const val LIB_SOURCE_URL = "https://github.com/CluvexStudio/AndroidLibXrayLite"
 private const val LICENSE_URL = "https://github.com/CluvexStudio/ZedSecure/blob/main/LICENSE"
@@ -62,21 +64,31 @@ internal fun AboutPage(contentPadding: PaddingValues, modifier: Modifier) {
         SettingsGroup(stringResource(Res.string.about_community)) {
             SettingsMenuRow(
                 title = stringResource(Res.string.about_telegram),
-                subtitle = "t.me/CluvexStudio",
+                subtitle = "Tariq Bin Mostafiz · t.me/tariqbinhafiz",
                 art = SettingsArts.Telegram,
             ) { platform.openUri(TELEGRAM_URL) }
             SettingsMenuRow(
                 title = stringResource(Res.string.about_github),
-                subtitle = "github.com/CluvexStudio",
+                subtitle = "github.com/TRxSHIFAT",
                 art = SettingsArts.GitHub,
             ) { platform.openUri(GITHUB_URL) }
         }
         SettingsGroup(stringResource(Res.string.about_source_title)) {
             SettingsMenuRow(
                 title = stringResource(Res.string.about_source_app),
-                subtitle = "github.com/CluvexStudio/ZedSecure",
+                subtitle = "github.com/TRxSHIFAT/ZedTunnel",
                 art = SettingsArts.AppSource,
             ) { platform.openUri(APP_SOURCE_URL) }
+            SettingsMenuRow(
+                title = stringResource(Res.string.about_source_upstream),
+                subtitle = "github.com/CluvexStudio/ZedSecure",
+                art = SettingsArts.AppSource,
+            ) { platform.openUri(UPSTREAM_URL) }
+            SettingsMenuRow(
+                title = stringResource(Res.string.about_source_cores),
+                subtitle = "github.com/CluvexStudio/ZedSecure-Cores",
+                art = SettingsArts.Core,
+            ) { platform.openUri(CORES_URL) }
             SettingsMenuRow(
                 title = stringResource(Res.string.about_source_xray),
                 subtitle = "github.com/CluvexStudio/Xray-core",

@@ -25,17 +25,20 @@ jobs:
       - name: Take every engine from its own build
         run: ./tools/get-cores.sh android
 
-      - name: Unlock the Play upload key
+      - name: Drop the Tor data
+        run: rm -f app/src/main/assets/tor/geoip app/src/main/assets/tor/geoip6
+
+      - name: Unlock signing
         env:
-          PLAY_KEYSTORE_BASE64: ${{ secrets.PLAY_KEYSTORE_BASE64 }}
-          PLAY_KEYSTORE_PASSWORD: ${{ secrets.PLAY_KEYSTORE_PASSWORD }}
-          PLAY_KEY_ALIAS: ${{ secrets.PLAY_KEY_ALIAS }}
-          PLAY_KEY_PASSWORD: ${{ secrets.PLAY_KEY_PASSWORD }}
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           umask 077
-          printf '%s' "$PLAY_KEYSTORE_BASE64" | base64 -d > release.keystore
-          { echo "storeFile=release.keystore"; echo "storePassword=$PLAY_KEYSTORE_PASSWORD"
-            echo "keyPassword=$PLAY_KEY_PASSWORD"; echo "keyAlias=$PLAY_KEY_ALIAS"; } > keystore.properties
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > release.keystore
+          { echo "storeFile=release.keystore"; echo "storePassword=$KEYSTORE_PASSWORD"
+            echo "keyPassword=$KEY_PASSWORD"; echo "keyAlias=$KEY_ALIAS"; } > keystore.properties
 
       - name: Build the bundle
         run: ./gradlew :app:bundleRelease
@@ -47,16 +50,16 @@ jobs:
           src=app/build/outputs/bundle/release/app-release.aab
           [ -f "$src" ] || { echo "::error::$src was not built"; exit 1; }
           mkdir -p dist
-          cp "$src" "dist/ZedSecure-$V.aab"
-          unzip -l "dist/ZedSecure-$V.aab" | awk '/base\/lib\//{print $4}' | sort > libs.txt
+          cp "$src" "dist/ZedTunnel-$V.aab"
+          unzip -l "dist/ZedTunnel-$V.aab" | awk '/base\/lib\//{print $4}' | sort > libs.txt
           for abi in arm64-v8a armeabi-v7a x86 x86_64; do
-            for lib in libgojni libtor libobfs4proxy libconjure libsnowflake libsnispoof libhev-socks5-tunnel libopenconnect libzeptun libzeptun-jni; do
+            for lib in libgojni libhev-socks5-tunnel libopenconnect libzeptun libzeptun-jni; do
               grep -qx "base/lib/$abi/$lib.so" libs.txt || { echo "::error::$abi/$lib.so is not in the bundle"; exit 1; }
             done
           done
           echo "$(wc -l < libs.txt) native libraries in the bundle"
-          "$JAVA_HOME/bin/jarsigner" -verify "dist/ZedSecure-$V.aab" | tail -1
-          ( cd dist && sha256sum ZedSecure-*.aab > SHA256SUMS-aab.txt )
+          "$JAVA_HOME/bin/jarsigner" -verify "dist/ZedTunnel-$V.aab" | tail -1
+          ( cd dist && sha256sum ZedTunnel-*.aab > SHA256SUMS-aab.txt )
           ls -l dist
 
       - name: Forget the key

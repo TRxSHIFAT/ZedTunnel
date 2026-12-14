@@ -207,18 +207,6 @@ internal fun NoirSettingsRoot(
             tour = TourTargets.SETTINGS_TUNNELS,
             entries = listOf(
                 NoirSettingsEntry(
-                    stringResource(Res.string.title_dns_protocols),
-                    null,
-                    SettingsArts.Dns,
-                    listOf(stringResource(Res.string.summary_dns_protocols), "DNS"),
-                ) { onOpen(SettingsPage.DnsProtocols) },
-                NoirSettingsEntry(
-                    stringResource(Res.string.title_tor_settings),
-                    null,
-                    SettingsArts.Tor,
-                    listOf(stringResource(Res.string.summary_tor_settings)),
-                ) { onOpen(SettingsPage.Tor) },
-                NoirSettingsEntry(
                     stringResource(Res.string.title_ssh_settings),
                     null,
                     SettingsArts.Ssh,
@@ -243,30 +231,6 @@ internal fun NoirSettingsRoot(
                     listOf(stringResource(Res.string.summary_core_settings)),
                 ) { onOpen(SettingsPage.Core) },
                 NoirSettingsEntry(
-                    stringResource(Res.string.title_mux_settings),
-                    if (settings.muxEnabled) on else off,
-                    SettingsArts.Mux,
-                    listOf(stringResource(Res.string.summary_mux_settings)),
-                ) { onOpen(SettingsPage.Mux) },
-                NoirSettingsEntry(
-                    stringResource(Res.string.title_fragment_settings),
-                    if (settings.fragmentEnabled) on else off,
-                    SettingsArts.Fragment,
-                    listOf(stringResource(Res.string.summary_fragment_settings)),
-                ) { onOpen(SettingsPage.Fragment) },
-                NoirSettingsEntry(
-                    stringResource(Res.string.title_singbox_settings),
-                    null,
-                    SettingsArts.SingBox,
-                    listOf(stringResource(Res.string.summary_singbox_settings)),
-                ) { onOpen(SettingsPage.SingBox) },
-                NoirSettingsEntry(
-                    stringResource(Res.string.title_observatory_settings),
-                    null,
-                    SettingsArts.Observatory,
-                    listOf(stringResource(Res.string.summary_observatory_settings)),
-                ) { onOpen(SettingsPage.Observatory) },
-                NoirSettingsEntry(
                     stringResource(Res.string.title_advanced),
                     null,
                     SettingsArts.Advanced,
@@ -285,14 +249,6 @@ internal fun NoirSettingsRoot(
                         SettingsArts.SpeedTest,
                         listOf(stringResource(Res.string.summary_speedtest)),
                     ) { onOpen(SettingsPage.SpeedTest) },
-                )
-                add(
-                    NoirSettingsEntry(
-                        stringResource(Res.string.map_title),
-                        null,
-                        SettingsArts.Map,
-                        listOf(stringResource(Res.string.map_settings_sub)),
-                    ) { onOpen(SettingsPage.Map) },
                 )
                 add(
                     NoirSettingsEntry(
@@ -319,35 +275,11 @@ internal fun NoirSettingsRoot(
             tour = TourTargets.SETTINGS_ABOUT,
             entries = listOf(
                 NoirSettingsEntry(
-                    stringResource(Res.string.update_check_title),
-                    if (checking) stringResource(Res.string.update_checking) else null,
-                    SettingsArts.Update,
-                    emptyList(),
-                    busy = checking,
-                ) {
-                    if (!checking) {
-                        checking = true
-                        checkTrigger++
-                    }
-                },
-                NoirSettingsEntry(
-                    stringResource(if (fromPlay) Res.string.rate_title else Res.string.rate_title_github),
-                    null,
-                    SettingsArts.Rate,
-                    emptyList(),
-                ) { platform.openStorePage() },
-                NoirSettingsEntry(
                     stringResource(Res.string.privacy_title),
                     null,
                     SettingsArts.Privacy,
                     listOf(stringResource(Res.string.privacy_settings_sub)),
                 ) { onOpen(SettingsPage.Privacy) },
-                NoirSettingsEntry(
-                    stringResource(Res.string.settings_about),
-                    AppInfo.versionName,
-                    SettingsArts.About,
-                    emptyList(),
-                ) { onAbout() },
             ),
         ),
     )
@@ -358,12 +290,6 @@ internal fun NoirSettingsRoot(
             SettingsArts.Appearance,
             listOf(stringResource(Res.string.noir_settings_customize_sub)),
         ) { onCustomize() },
-        NoirSettingsEntry(
-            stringResource(Res.string.support_title),
-            null,
-            SettingsArts.Support,
-            listOf(stringResource(Res.string.support_subtitle)),
-        ) { onOpen(SettingsPage.Support) },
     )
     Column(
         modifier
@@ -398,16 +324,6 @@ internal fun NoirSettingsRoot(
                     stringResource(Res.string.noir_settings_customize_sub),
                     SettingsArts.Appearance,
                 ) { onCustomize() }
-            }
-            NoirSettingsGroup(
-                title = null,
-                modifier = Modifier.tourTargetInPage(TourTargets.SETTINGS_SUPPORT).noirSettingsRise(2),
-            ) {
-                NoirSettingsBannerRow(
-                    stringResource(Res.string.support_title),
-                    stringResource(Res.string.support_subtitle),
-                    SettingsArts.Support,
-                ) { onOpen(SettingsPage.Support) }
             }
             sections.forEachIndexed { i, section ->
                 val rise = Modifier.tourTargetInPage(section.tour).noirSettingsRise(i + 3)

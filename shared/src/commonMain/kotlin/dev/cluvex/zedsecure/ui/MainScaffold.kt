@@ -33,6 +33,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import com.kyant.backdrop.backdrops.layerBackdrop
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
@@ -59,7 +61,6 @@ import dev.cluvex.zedsecure.ui.home.HomeScreen
 import dev.cluvex.zedsecure.ui.motion.transitionDecoration
 import dev.cluvex.zedsecure.ui.navigation.TopDestination
 import dev.cluvex.zedsecure.ui.settings.SettingsScreen
-import dev.cluvex.zedsecure.ui.update.NudgeHost
 import dev.cluvex.zedsecure.ui.vault.VaultImportHost
 import dev.cluvex.zedsecure.ui.vault.VaultScreen
 
@@ -98,6 +99,7 @@ fun MainScaffold(
     val noir = settings.appDesign == dev.cluvex.zedsecure.domain.model.AppDesign.Noir
     val tabs = androidx.compose.runtime.remember(settings.navTabs, platform.supportsPerAppProxy) {
         val available = dev.cluvex.zedsecure.domain.model.NavTab.entries
+            .filter { it !in dev.cluvex.zedsecure.domain.model.NavTabs.HIDDEN }
             .filter { it != dev.cluvex.zedsecure.domain.model.NavTab.Apps || platform.supportsPerAppProxy }
             .toSet()
         dev.cluvex.zedsecure.domain.model.NavTabs.parse(settings.navTabs, available).map { TopDestination.of(it) }
@@ -196,8 +198,6 @@ fun MainScaffold(
         onImported = { current = TopDestination.Servers },
     )
 
-    NudgeHost(settings = settings, onUpdateSettings = onUpdateSettings)
-
     BackHandler(enabled = current != TopDestination.Home) { current = TopDestination.Home }
 
     BackHandler(enabled = glass && glassSearch.active) { glassSearch.close() }
@@ -291,9 +291,25 @@ fun MainScaffold(
       } else {
           scaffoldPadding
       }
+      val swipeSign = dev.cluvex.zedsecure.ui.motion.layoutSign()
       androidx.compose.foundation.layout.Box(
           Modifier
               .fillMaxSize()
+              .pointerInput(tabs, current, swipeSign) {
+                  val index = tabs.indexOf(current)
+                  if (index < 0) return@pointerInput
+                  val threshold = 72.dp.toPx()
+                  var dragged = 0f
+                  detectHorizontalDragGestures(
+                      onDragStart = { dragged = 0f },
+                      onDragEnd = {
+                          if (kotlin.math.abs(dragged) >= threshold) {
+                              val step = if (dragged * swipeSign < 0) 1 else -1
+                              tabs.getOrNull(index + step)?.let { current = it }
+                          }
+                      },
+                  ) { _, amount -> dragged += amount }
+              }
               .then(
                   when {
                       dock -> Modifier.nestedScroll(dockScroll)
@@ -333,6 +349,7 @@ fun MainScaffold(
             )
             Box(decoration) {
             when (dest) {
+                TopDestination.Usage -> dev.cluvex.zedsecure.ui.navigation.UsageTabPage(innerPadding, settings)
                 TopDestination.Home -> {
                   val homeName = activeProfile?.let { p ->
                       if (p.isAutoSelect) {
@@ -378,7 +395,7 @@ fun MainScaffold(
                         current = if (activeProfile?.isLocked == true) TopDestination.Vault
                         else TopDestination.Servers
                     },
-                    onSecretUnlocked = { spaceUnlocked = true },
+                    onSecretUnlocked = {},
                     bentoActive = activeProfile?.let { p ->
                         dev.cluvex.zedsecure.ui.bento.BentoActiveServer(
                             name = homeName ?: p.name,
@@ -530,22 +547,10 @@ fun MainScaffold(
                         replaySetup = true
                         setupDone = false
                     },
-                    onOpenVault = if (TopDestination.Vault in tabs) null else ({ current = TopDestination.Vault }),
+                    onOpenVault = null,
 
                     mtuHint = mtuHint,
-                    ai = aiBridge?.let { bridge ->
-                        dev.cluvex.zedsecure.ui.settings.AiSection(
-                            settings = settings.ai,
-                            onUpdate = { next -> onUpdateSettings { it.copy(ai = next) } },
-                            bridge = bridge,
-                            onOpenUrl = { url -> platform.openUri(url) },
-
-                            languageName = languageEnglishName(settings.language),
-                            languageNative = languageNativeName(settings.language),
-                            platform = "Android",
-                            appVersion = appVersion,
-                        )
-                    },
+                    ai = null,
                 )
             }
             }

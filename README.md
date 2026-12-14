@@ -1,99 +1,91 @@
 <p align="center">
-  <img src="docs/assets/icon.png" width="104" alt="ZedSecure">
+  <img src="docs/assets/icon.png" width="104" alt="ZedTunnel">
 </p>
 
-<h1 align="center">ZedSecure</h1>
+<h1 align="center">ZedTunnel</h1>
 
-<p align="center">Every way through, in one app.</p>
+<p align="center">SSH, OpenVPN and OpenConnect, without the clutter.</p>
 
 <p align="center">
-  <a href="https://github.com/CluvexStudio/ZedSecure/releases/latest"><img src="https://img.shields.io/github/v/release/CluvexStudio/ZedSecure?style=flat-square&color=C7F24E&labelColor=15170B&label=release" alt="Latest release"></a>
-  <a href="https://play.google.com/store/apps/details?id=com.zedsecure.vpn"><img src="https://img.shields.io/badge/Google%20Play-install-C7F24E?style=flat-square&labelColor=15170B" alt="Google Play"></a>
-  <img src="https://img.shields.io/badge/Android%20%C2%B7%20Linux%20%C2%B7%20Windows%20%C2%B7%20macOS-C7F24E?style=flat-square&labelColor=15170B" alt="Android, Linux, Windows, macOS">
+  <img src="https://img.shields.io/badge/Android-C7F24E?style=flat-square&labelColor=15170B" alt="Android">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0-C7F24E?style=flat-square&labelColor=15170B" alt="AGPL-3.0"></a>
+  <img src="https://img.shields.io/badge/Made%20with%20love-from%20Bangladesh-C7F24E?style=flat-square&labelColor=15170B" alt="Made with love from Bangladesh">
 </p>
 
-<p align="center"><b>English</b> · <a href="README.fa.md">فارسی</a> · <a href="README.ja.md">日本語</a></p>
+## What is ZedTunnel?
 
-## What is ZedSecure?
+ZedTunnel is a personal Android fork of [ZedSecure](https://github.com/CluvexStudio/ZedSecure) by
+CluvexStudio. It puts SSH, OpenVPN and OpenConnect up front, adds an SSH payload engine and a data
+usage screen, and leaves out what its maintainer does not use. Package: `com.trxshifat.tunnel`.
 
-ZedSecure is a VPN and proxy client for Android, Linux, Windows and macOS that ships with more than one
-engine. When one route is blocked, the next one is already installed: Xray and sing-box for the
-usual protocols, Psiphon and Tor for when nothing else connects, DNS tunnels for networks that let
-little more than DNS through, and WireGuard, AmneziaWG, OpenConnect and IKEv2 for servers you
-already run. Engines can be chained through each other, and one tap tests every server and moves
-the connection to the fastest one.
-
-<p align="center">
-  <img src="docs/assets/showcase.png" width="100%" alt="ZedSecure: home, servers and settings">
-</p>
-
-## Engines
+## Engines in the app
 
 | Engine | Carries |
 |---|---|
-| Xray | VLESS with Reality, Vision and XHTTP, VMess, Trojan, Shadowsocks, Hysteria2, WireGuard, AmneziaWG |
-| sing-box | TUIC, Naive, AnyTLS, ShadowTLS, OpenVPN `.ovpn` files, and plain sing-box JSON |
-| Psiphon | Psiphon's own network; no server of yours needed |
-| Tor | obfs4, Snowflake and Conjure bridges |
-| DNS tunnels | DNSTT, VayDNS and MasterDNS, over UDP, TCP, DoT or DoH |
+| SSH | direct, with a custom payload, through an HTTP proxy, with an optional TLS SNI |
+| sing-box | OpenVPN `.ovpn` files |
 | OpenConnect | Cisco AnyConnect and compatible gateways |
-| IKEv2 | the IPsec client built into Android |
-| SSH | on its own, or through any of the above |
 
-Android has all of them. Linux, Windows and macOS carry Xray, sing-box, the DNS tunnels and SSH.
+## What this fork adds
 
-## Features
+- **SSH payload and bypass:** tags `[host]` `[port]` `[host_port]` `[method]` `[protocol]` `[crlf]`
+  `[cr]` `[lf]` `[split]` `[split=ms]`, reply handling (auto, untouched, strict) and saved presets
+- **Data usage:** VPN traffic by day, week and month, plus per-app Wi-Fi and mobile usage with a
+  detail screen (needs Android's Usage access permission)
+- **Backup:** *Back up everything* also carries payload presets and VPN usage history
+- **Swipe** between the bottom tabs
+- About page with this project's links
 
-- Imports share links, subscriptions, Xray and sing-box JSON, `.ovpn`, Amnezia `vpn://` and QR codes
-- Auto-select keeps the tunnel on the fastest server and fails over on its own
-- Chains in both directions, for example Xray over Tor or Tor over Xray
-- Per-app routing, a geoip/geosite rule editor, and SNI spoofing on rooted devices
-- Vault: share a config as a `.zsx` file that connects without showing it, with an optional password and expiry date
-- Speed test, MTU finder, DNS resolver scanner and a live log
-- Material 3 Expressive, light and dark, in English, Persian, Russian and Chinese
+## What it changes
 
-## Download
+- Renamed to ZedTunnel, with its own package name and the `zedtunnel://` link scheme
+- Subscriptions, Vault and Map tabs, the AI assistant and unused add-server types are hidden
+- Tor, its transports and SNI spoofing are not packaged in the Android build
+- CI signs with this repository's own keystore
 
-**Android:** [Google Play](https://play.google.com/store/apps/details?id=com.zedsecure.vpn), or the
-APK for your device from [Releases](https://github.com/CluvexStudio/ZedSecure/releases/latest)
-(`arm64-v8a` for almost every phone, `armeabi-v7a` for older ones, `x86` and `x86_64` for Intel tablets,
-Chromebooks and emulators).
-
-**Linux:** `.deb`, `.rpm`, `.AppImage` or `.tar.gz` for x86_64 or ARM64 from Releases. On Arch Linux, the community
-package [`zedsecure-bin`](https://aur.archlinux.org/packages/zedsecure-bin) is in the AUR:
-`yay -S zedsecure-bin`. On NixOS, `nix run github:CluvexStudio/ZedSecure`.
-
-**Windows:** the `.msi` installer, or the portable `.zip`, for x64 or ARM64.
-
-**macOS:** the `.dmg` for Apple Silicon or for Intel. The app is not notarized, so open it the
-first time with right-click, then Open.
+The shared core binary still contains Xray, sing-box, Psiphon and the other upstream engines; hiding
+a screen does not remove its code. Desktop builds are inherited from upstream and are not tested here.
 
 ## Building
 
 ```sh
-./tools/get-cores.sh android     # or linux, linux-arm64, windows, windows-arm64, macos-arm64, macos-x86_64
-./gradlew :app:assembleRelease   # four APKs, one per ABI
-./gradlew :desktop:packageDeb    # or packageRpm, packageMsi, packageDmg
+./tools/get-cores.sh android
+./gradlew :app:assembleRelease   # one APK per ABI
 ```
 
-Every engine is built in [ZedSecure-Cores](https://github.com/CluvexStudio/ZedSecure-Cores), one
-workflow per engine, from the forks and exact commits in its `pins.txt`. [`tools/cores.txt`](tools/cores.txt)
-names the build each release takes. Pushing a `v*` tag builds Android and every desktop system in CI
-and puts them all in one release; Android and desktop share one version.
+Or run the `android-release` workflow from the Actions tab. It needs four repository secrets:
+`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD`. Most phones take the
+`arm64-v8a` APK.
+
+## Vibe coded
+
+This fork was vibe coded. **Tariq Bin Mostafiz** set the direction, designed by screenshot and tested
+every build on a real phone; **[Claude](https://claude.ai) by Anthropic** helped write the code,
+the patches and this README.
+
+- GitHub: [TRxSHIFAT](https://github.com/TRxSHIFAT)
+- Telegram: [t.me/tariqbinhafiz](https://t.me/tariqbinhafiz)
 
 ## Credits
 
-The DNSTT and VayDNS modes of the DNS tunnel are built with the
-[VayDNS](https://github.com/net2share/vaydns) library, a fork of [dnstt](https://www.bamsoftware.com/software/dnstt/). The MasterDNS mode is a separate engine, credited below.
+The app underneath is [ZedSecure](https://github.com/CluvexStudio/ZedSecure), Copyright (C) 2026
+[CluvexStudio](https://github.com/CluvexStudio). Its engines are built in
+[ZedSecure-Cores](https://github.com/CluvexStudio/ZedSecure-Cores). The tunnel's main ideas come from
+[SlipNet](https://github.com/anonvector/SlipNet) by anonvector, and the DNS tunnel uses
+[VayDNS](https://github.com/net2share/vaydns), a fork of [dnstt](https://www.bamsoftware.com/software/dnstt/).
 
-The main ideas of the tunnel come from [SlipNet](https://github.com/anonvector/SlipNet) by anonvector: DNS over plain TCP (VayDNS does not have this by itself), the fan-out and round-robin resolver modes with spread count, the DNS pool that picks the fastest resolvers on each connect, the global resolver override and prevent-DNS-fallback settings, and the design and text of the DNS and SSH settings.
-
-Versions before 3.0.9 used SlipNet's own engine, including its TCP transport, inside the core. Since 3.0.9, the engine is `zeddns`, written for this app. It has the same features, but with its own code.
-
-ZedSecure also stands on [Xray-core](https://github.com/XTLS/Xray-core), [sing-box](https://github.com/SagerNet/sing-box), [Psiphon](https://github.com/Psiphon-Labs/psiphon-tunnel-core), [Tor](https://www.torproject.org/), [MasterDnsVPN](https://github.com/masterking32/MasterDnsVPN), [AmneziaWG](https://github.com/amnezia-vpn/amneziawg-go), [OpenConnect](https://www.infradead.org/openconnect/), [hev-socks5-tunnel](https://github.com/heiher/hev-socks5-tunnel), and [zeptun](https://github.com/Noisemux/zeptun). Their licences are in [NOTICE](NOTICE).
+It also stands on [Xray-core](https://github.com/XTLS/Xray-core),
+[sing-box](https://github.com/SagerNet/sing-box),
+[Psiphon](https://github.com/Psiphon-Labs/psiphon-tunnel-core), [Tor](https://www.torproject.org/),
+[MasterDnsVPN](https://github.com/masterking32/MasterDnsVPN),
+[AmneziaWG](https://github.com/amnezia-vpn/amneziawg-go),
+[OpenConnect](https://www.infradead.org/openconnect/),
+[hev-socks5-tunnel](https://github.com/heiher/hev-socks5-tunnel) and
+[zeptun](https://github.com/Noisemux/zeptun). Their licences are in [NOTICE](NOTICE).
 
 ## License
 
-[AGPL-3.0](LICENSE). The core also links sing-box, Psiphon and sing-openvpn, which are GPL-3.0;
-section 13 of GPL-3.0 allows combining them with AGPL-3.0 code, and each keeps its own licence.
+[AGPL-3.0](LICENSE), the same as ZedSecure. Modified from the original in December 2026. The core also
+links sing-box, Psiphon and sing-openvpn, which are GPL-3.0; each keeps its own licence.
+
+<p align="center">Made with ❤️ from Bangladesh 🇧🇩</p>

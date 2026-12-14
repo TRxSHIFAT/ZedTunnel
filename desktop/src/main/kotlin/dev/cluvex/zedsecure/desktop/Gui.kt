@@ -122,7 +122,7 @@ fun main(args: Array<String>) {
         return
     }
     if (args.firstOrNull() == "--version") {
-        println("ZedSecure $BUILD_VERSION")
+        println("ZedTunnel $BUILD_VERSION")
         return
     }
     if (!SingleInstance.claim()) {

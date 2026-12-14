@@ -152,7 +152,7 @@ fun NavBarSettingsPage(
                     modifier = Modifier.padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
                 )
             }
-            val addable = NavTab.entries.filter { it in available && it !in tabs }
+            val addable = NavTab.entries.filter { it in available && it !in tabs && it !in NavTabs.HIDDEN }
             if (addable.isNotEmpty()) {
                 SettingsSegment {
                     Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {

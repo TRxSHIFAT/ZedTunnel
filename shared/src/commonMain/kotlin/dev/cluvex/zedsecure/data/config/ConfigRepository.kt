@@ -95,6 +95,24 @@ class ConfigRepository(private val store: KeyValueStore) {
     private val _profiles = MutableStateFlow(loadProfiles())
     val profiles: StateFlow<List<VpnProfile>> = _profiles.asStateFlow()
 
+    private val _payloadPresets = MutableStateFlow(loadPayloadPresets())
+    val payloadPresets: StateFlow<List<dev.cluvex.zedsecure.domain.config.PayloadPreset>> = _payloadPresets.asStateFlow()
+
+    private fun loadPayloadPresets(): List<dev.cluvex.zedsecure.domain.config.PayloadPreset> =
+        store.getString(KEY_PAYLOAD_PRESETS)
+            ?.let { runCatching { json.decodeFromString<List<dev.cluvex.zedsecure.domain.config.PayloadPreset>>(it) }.getOrNull() }
+            .orEmpty()
+
+    fun addPayloadPreset(preset: dev.cluvex.zedsecure.domain.config.PayloadPreset) =
+        savePayloadPresets(_payloadPresets.value.filterNot { it.name == preset.name } + preset)
+
+    fun deletePayloadPreset(id: String) = savePayloadPresets(_payloadPresets.value.filterNot { it.id == id })
+
+    private fun savePayloadPresets(next: List<dev.cluvex.zedsecure.domain.config.PayloadPreset>) {
+        _payloadPresets.value = next
+        store.putString(KEY_PAYLOAD_PRESETS, json.encodeToString(next))
+    }
+
     private val _subscriptions = MutableStateFlow(loadSubscriptions())
     val subscriptions: StateFlow<List<Subscription>> = _subscriptions.asStateFlow()
 
@@ -1796,6 +1814,7 @@ class ConfigRepository(private val store: KeyValueStore) {
 
     companion object {
         private const val PREFS = "zed_configs"
+        private const val KEY_PAYLOAD_PRESETS = "payload_presets"
         private const val KEY_PROFILES = "profiles"
         private const val KEY_SUBS = "subscriptions"
         private const val KEY_ACTIVE = "active_id"
