@@ -124,6 +124,9 @@ import dev.cluvex.zedsecure.ui.platform.mouseDragScrollVertical
 import dev.cluvex.zedsecure.ui.platform.rememberAppSheetState
 import dev.cluvex.zedsecure.ui.noir.noirServersRise
 
+// Matches the hidden Subscriptions tab; existing subscription groups can still be managed.
+private const val SHOW_SUBSCRIPTIONS = false
+
 @Composable
 fun ServersScreen(
     repository: ConfigRepository,
@@ -705,7 +708,8 @@ fun ServersScreen(
                                 },
                             )
                         }
-                        dev.cluvex.zedsecure.ui.glass.ZedMenuItem(
+                        if (SHOW_SUBSCRIPTIONS) {
+dev.cluvex.zedsecure.ui.glass.ZedMenuItem(
                             text = stringResource(Res.string.subs_title),
                             icon = null,
                             glassIcon = dev.cluvex.zedsecure.ui.glass.GlassIcons.Subscriptions,
@@ -714,6 +718,7 @@ fun ServersScreen(
                                 showSubs = true
                             },
                         )
+}
                         dev.cluvex.zedsecure.ui.glass.ZedMenuDivider()
                         overflowItems()
                     },
@@ -788,7 +793,8 @@ fun ServersScreen(
                                         },
                                     )
                                 }
-                                dev.cluvex.zedsecure.ui.glass.ZedMenuItem(
+                                if (SHOW_SUBSCRIPTIONS) {
+dev.cluvex.zedsecure.ui.glass.ZedMenuItem(
                                     text = stringResource(Res.string.subs_title),
                                     icon = null,
                                     glassIcon = dev.cluvex.zedsecure.ui.glass.GlassIcons.Subscriptions,
@@ -797,6 +803,7 @@ fun ServersScreen(
                                         showSubs = true
                                     },
                                 )
+}
                                 dev.cluvex.zedsecure.ui.glass.ZedMenuDivider()
                                 overflowItems()
                             }
@@ -929,7 +936,8 @@ fun ServersScreen(
                         )
                     }
                 }
-                IconButton(
+                if (SHOW_SUBSCRIPTIONS) {
+IconButton(
                     onClick = { showSubs = true },
                     modifier = Modifier.tourTarget(TourTargets.SERVERS_SUBS),
                 ) {
@@ -938,6 +946,7 @@ fun ServersScreen(
                         contentDescription = stringResource(Res.string.subs_title),
                     )
                 }
+}
                 Box {
                     IconButton(
                         onClick = { overflowOpen = true },
@@ -983,7 +992,7 @@ fun ServersScreen(
                 }
             }
 
-            if (subscriptions.isEmpty() && modern) {
+            if (SHOW_SUBSCRIPTIONS && subscriptions.isEmpty() && modern) {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
                     if (noir) {
                         dev.cluvex.zedsecure.ui.noir.NoirChip(
@@ -1047,7 +1056,8 @@ fun ServersScreen(
                         }
                     }
                     if (modern) {
-                        item(key = "group-subs") {
+                        if (SHOW_SUBSCRIPTIONS) {
+item(key = "group-subs") {
                             if (noir) {
                                 dev.cluvex.zedsecure.ui.noir.NoirChip(
                                     label = stringResource(Res.string.subs_title),
@@ -1073,6 +1083,7 @@ fun ServersScreen(
                                 )
                             }
                         }
+}
                     }
                     itemsIndexed(subscriptions, key = { _, sub -> sub.id }) { index, sub ->
                         var menuOpen by remember { mutableStateOf(false) }
