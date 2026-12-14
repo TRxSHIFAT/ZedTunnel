@@ -1,5 +1,6 @@
 package dev.cluvex.zedsecure.data.config
 
+import dev.cluvex.zedsecure.domain.config.PayloadPreset
 import dev.cluvex.zedsecure.domain.config.Subscription
 import dev.cluvex.zedsecure.domain.config.VpnProfile
 import dev.cluvex.zedsecure.domain.model.AppSettings
@@ -25,6 +26,8 @@ object AppBackup {
         val subscriptions: List<Subscription>,
         val profiles: List<VpnProfile>,
         val activeId: String?,
+        val usage: String? = null,
+        val payloadPresets: List<PayloadPreset> = emptyList(),
     )
 
     @Serializable
@@ -34,6 +37,8 @@ object AppBackup {
         val subscriptions: List<Subscription> = emptyList(),
         val profiles: List<VpnProfile> = emptyList(),
         val activeId: String? = null,
+        val usage: String? = null,
+        val payloadPresets: List<PayloadPreset> = emptyList(),
     )
 
     private val json = Json {
@@ -52,12 +57,16 @@ object AppBackup {
         subscriptions: List<Subscription>,
         profiles: List<VpnProfile>,
         activeId: String?,
+        usage: String? = null,
+        payloadPresets: List<PayloadPreset> = emptyList(),
     ): String = buildString {
         append("{\"").append(MARK).append("\":").append(VERSION)
         append(",\"settings\":").append(settingsJson.encodeToString(AppSettings.serializer(), settings))
         append(",\"subscriptions\":").append(json.encodeToString(ListSerializer(Subscription.serializer()), subscriptions))
         append(",\"profiles\":").append(json.encodeToString(ListSerializer(VpnProfile.serializer()), profiles))
         if (activeId != null) append(",\"activeId\":").append(json.encodeToString(String.serializer(), activeId))
+        if (usage != null) append(",\"usage\":").append(json.encodeToString(String.serializer(), usage))
+        append(",\"payloadPresets\":").append(json.encodeToString(ListSerializer(PayloadPreset.serializer()), payloadPresets))
         append('}')
     }
 
@@ -66,7 +75,10 @@ object AppBackup {
         val payload = runCatching { json.decodeFromString(Payload.serializer(), text) }.getOrNull()
         if (payload != null) {
             if (payload.version <= 0) return null
-            return Contents(settingsOf(payload.settings), payload.subscriptions, payload.profiles, payload.activeId)
+            return Contents(
+                settingsOf(payload.settings), payload.subscriptions, payload.profiles, payload.activeId,
+                payload.usage, payload.payloadPresets,
+            )
         }
         return runCatching {
             val root = json.parseToJsonElement(text).jsonObject
@@ -76,6 +88,8 @@ object AppBackup {
                 subscriptions = itemsOf(root["subscriptions"], Subscription.serializer()),
                 profiles = itemsOf(root["profiles"], VpnProfile.serializer()),
                 activeId = (root["activeId"] as? JsonPrimitive)?.contentOrNull,
+                usage = (root["usage"] as? JsonPrimitive)?.contentOrNull,
+                payloadPresets = itemsOf(root["payloadPresets"], PayloadPreset.serializer()),
             )
         }.getOrNull()
     }

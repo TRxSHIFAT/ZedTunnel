@@ -2713,6 +2713,8 @@ private fun SettingsBackupGroup(s: AppSettings, onUpdate: ((AppSettings) -> AppS
                                 subscriptions = repository.subscriptions.value,
                                 profiles = repository.profiles.value,
                                 activeId = repository.activeId.value,
+                                usage = dev.cluvex.zedsecure.domain.usage.UsageLedger.encode(),
+                                payloadPresets = repository.payloadPresets.value,
                             ).encodeToByteArray()
                         }
                         platform.saveFile(dev.cluvex.zedsecure.data.config.AppBackup.FILE_NAME, "application/json", bytes)
@@ -2742,6 +2744,10 @@ private fun SettingsBackupGroup(s: AppSettings, onUpdate: ((AppSettings) -> AppS
                         val result = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
                             repository.restoreBackup(backup.subscriptions, backup.profiles, backup.activeId)
                         }
+                        backup.payloadPresets
+                            .filter { saved -> repository.payloadPresets.value.none { it.name == saved.name } }
+                            .forEach(repository::addPayloadPreset)
+                        backup.usage?.let { dev.cluvex.zedsecure.domain.usage.UsageLedger.restore(it) }
                         backup.settings?.let { restored -> onUpdate { restored } }
                         platform.toast(
                             org.jetbrains.compose.resources.getString(Res.string.backup_restored, result.servers, result.subscriptions),

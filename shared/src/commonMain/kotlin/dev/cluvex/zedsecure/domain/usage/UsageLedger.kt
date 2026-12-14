@@ -29,6 +29,19 @@ object UsageLedger {
         _days.update { UsageCodec.add(it, UsageClock.today(), DayUsage(down, up)) }
     }
 
+    /** Merges a backup by taking the larger figure per day, so restoring twice never doubles it. */
+    fun restore(text: String) {
+        val saved = UsageCodec.decode(text)
+        if (saved.isEmpty()) return
+        _days.update { current ->
+            current + saved.mapValues { (day, old) ->
+                val now = current[day] ?: DayUsage()
+                DayUsage(maxOf(now.down, old.down), maxOf(now.up, old.up))
+            }
+        }
+        persist()
+    }
+
     fun clear() {
         _days.value = emptyMap()
         persist()
